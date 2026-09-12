@@ -176,7 +176,10 @@ section{
 }
 
 .btn{
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     padding: 1rem 3rem;
     background-color: var(--main-color);
     box-shadow: 0 0 25px var(--main-color);
@@ -185,6 +188,7 @@ section{
     color: black;
     border: 2px solid transparent;
     font-weight: 600;
+    cursor: pointer;
     transition: 0.3s ease-in-out;
 }
 
@@ -204,7 +208,7 @@ section{
 .btn-group a:nth-of-type(2):hover{
     box-shadow: 0 0 25px var(--main-color);
     background-color: var(--main-color);
-    color: black;
+    color: white;
 }
 
 .about{
