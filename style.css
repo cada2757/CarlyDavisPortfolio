@@ -496,3 +496,126 @@ section{
         flex-direction: column;
     }
 }
+
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+    margin-bottom: 3rem;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    animation: scrollCarousel 25s linear infinite;
+}
+
+.carousel-container:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+.carousel-slide {
+    flex-shrink: 0;
+    width: 300px;
+    height: 220px;
+    border-radius: 2rem;
+    overflow: hidden;
+    border: 2px solid var(--main-color);
+    box-shadow: 0 0 15px rgba(230, 79, 112, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--main-color);
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes scrollCarousel {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Moves exactly half the track width (the original 6 slides + gaps) */
+        transform: translateX(calc(-50% - 1.25rem));
+    }
+}
+
+.projects-cta {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6rem;
+}
+
+/* --- Detailed Projects Page (projects.html) --- */
+.detailed-projects-page {
+    padding-top: 14rem;
+}
+
+.page-top-nav {
+    margin-bottom: 2rem;
+}
+
+.detailed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 4rem;
+}
+
+.detailed-card {
+    background-color: var(--bg-color);
+    border: 2px solid var(--main-color);
+    border-radius: 3rem;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(230, 79, 112, 0.3);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.detailed-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px var(--main-color);
+}
+
+.detailed-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--main-color);
+}
+
+.detailed-card-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.project-tag {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.detailed-card-content h3 {
+    font-size: 2.8rem;
+    color: var(--text-color);
+}
+
+.detailed-card-content p {
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: #dcdcdc;
+}
